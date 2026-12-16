@@ -1,0 +1,80 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+@import "katex/dist/katex.min.css";
+
+@layer base {
+  html {
+    font-family: 'Vazirmatn', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  .font-mono,
+  code,
+  pre {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+}
+
+/* Isolate KaTeX math blocks in LTR so RTL Persian text never breaks formulas or signs */
+.katex-inline {
+  direction: ltr;
+  unicode-bidi: isolate;
+  display: inline-block;
+  margin: 0 0.15em;
+  vertical-align: middle;
+}
+
+.katex-block {
+  direction: ltr;
+  unicode-bidi: isolate;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.75rem 0.5rem;
+  text-align: center;
+}
+
+.dark .katex {
+  color: #f1f5f9;
+}
+
+/* Custom clean scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.35);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.55);
+}
+
+/* Print styles for downloadable/printable PDF formula sheets */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #printable-formula-sheet,
+  #printable-formula-sheet * {
+    visibility: visible;
+  }
+  #printable-formula-sheet {
+    position: fixed;
+    inset: 0;
+    background: #ffffff !important;
+    color: #0f172a !important;
+    padding: 2rem;
+    z-index: 9999;
+  }
+}
