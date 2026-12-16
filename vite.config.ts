@@ -6,8 +6,9 @@ import {defineConfig} from 'vite';
 
 export default defineConfig(() => {
   return {
-    base: './',
+    base: '/math_by_mahla/',
     plugins: [
+      // بقیه کدها بدون تغییر بماند
       react(),
       tailwindcss(),
       // Copies src/assets into dist/ so root-relative URLs like
