@@ -29,9 +29,9 @@ interface HomePageProps {
   onOpenTutor: () => void;
 }
 
-const HERO_IMG = '/src/assets/images/hero_math_academy_1797422152166.jpg';
-const LAB_IMG = '/src/assets/images/lab_interactive_geometry_1797422152950.jpg';
-const TEACHER_IMG = '/src/assets/images/instructor_mahla_portrait_1797422153953.jpg';
+const HERO_IMG = './src/assets/images/hero_math_academy_1797422152166.jpg';
+const LAB_IMG = './src/assets/images/lab_interactive_geometry_1797422152950.jpg';
+const TEACHER_IMG = './src/assets/images/instructor_mahla_portrait_1797422153953.jpg';
 
 export const HomePage: React.FC<HomePageProps> = ({
   lessons,
